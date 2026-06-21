@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Kasir RH Mart</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="logo-box"><i class="fas fa-store"></i></div>
+            <span>RH<span style="color:var(--primary)">MART</span></span>
+        </div>
+
+        <nav class="nav-menu">
+            <div class="nav-group">
+                <span class="group-title">Utama</span>
+                <a href="#" class="nav-link active" onclick="App.showPage('page-dashboard', this)">
+                    <i class="fas fa-chart-line"></i> <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link" onclick="App.showPage('section-pos', this)">
+                    <i class="fas fa-cash-register"></i> <span>Kasir (POS)</span>
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <span class="group-title">Inventaris</span>
+                <a href="#" class="nav-link" onclick="App.showPage('page-inventory', this)">
+                    <i class="fas fa-box"></i> <span>Stok Barang</span>
+                </a>
+                <a href="#" class="nav-link" onclick="App.showPage('page-expenses', this)">
+                    <i class="fas fa-wallet"></i> <span>Biaya Operasional</span>
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <span class="group-title">Jurnal</span>
+                <a href="#" class="nav-link" onclick="App.showPage('page-activity', this)">
+                    <i class="fas fa-history"></i> <span>Aktivitas Barang</span>
+                </a>
+            </div>
+            <div class="nav-link" onclick="App.showPage('page-sales', this)">
+                <i class="fas fa-history"></i> <span>Jurnal Transaksi</span>
+            </div>
+
+            <div class="nav-link" onclick="App.showPage('page-reports', this)">
+                <i class="fas fa-chart-line"></i> <span>Laporan Keuangan</span>
+            </div>
+
+            <a href="#" class="nav-link" onclick="App.showPage('page-analytics', this)">
+                <i class="fas fa-chart-bar"></i> <span>Analytics</span>
+            </a>
+
+            <div class="nav-group">
+                <span class="group-title">Pengaturan</span>
+                <a href="#" class="nav-link" onclick="App.showPage('page-settings', this)">
+                    <i class="fas fa-user-cog"></i> <span>Profil & Staf</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    </aside>
+
+    <!-- Dark Mode Toggle Button -->
+    <div class="theme-toggle" onclick="App.toggleTheme()">
+        <i class="fas fa-sun theme-toggle-icon"></i>
+        <span class="theme-toggle-text" style="color: white; font-weight: 600; font-size: 14px;">Light</span>
+    </div>
+
+    <main class="main-wrapper">
+
+    <main class="main-wrapper">
+        <div class="content-area">
+            <section id="page-dashboard" class="page-section active">
+                <div style="background: white; padding: 15px 25px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; border: 1px solid #f1f5f9;">
+    
+                    <div style="display: flex; flex-direction: column; gap: 4px;">
+                        <div style="display: flex; align-items: center; gap: 8px; color: #1e293b;">
+                            <i class="fas fa-chart-line" style="color: #3b82f6;"></i>
+                            <span style="font-weight: 800; font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase;">Ringkasan Performa</span>
+                        </div>
+                        <span id="dashboard-period-label" style="font-size: 11px; color: #94a3b8; font-weight: 500;">
+                            Menampilkan: Seluruh Transaksi (Total)
+                        </span>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 12px; background: #f8fafc; padding: 8px 15px; border-radius: 10px; border: 1px solid #e2e8f0;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <label style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Dari</label>
+                            <input type="date" id="dash-filter-mulai" onchange="App.updateDashboard()" 
+                                style="padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; color: #1e293b; outline: none; background: white;">
+                        </div>
+                        
+                        <div style="width: 1px; height: 20px; background: #cbd5e1; margin: 0 5px;"></div>
+                        
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <label style="font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase;">Sampai</label>
+                            <input type="date" id="dash-filter-selesai" onchange="App.updateDashboard()" 
+                                style="padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; color: #1e293b; outline: none; background: white;">
+                        </div>
+                        
+                        <button onclick="App.resetFilterDash()" 
+                                style="margin-left: 10px; padding: 7px 14px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; color: #ef4444; font-size: 12px; font-weight: 700; transition: all 0.2s ease; display: flex; align-items: center; gap: 5px;"
+                                onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='#ffffff'">
+                            <i class="fas fa-sync-alt"></i> Reset
+                        </button>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card blue" onclick="App.showPage('page-reports')" style="cursor: pointer;">
+                        <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                        <div class="stat-data"><span>Total Omzet</span><h3 id="stat-omzet">Rp 0</h3></div>
+                    </div>
+
+                    <!-- Grafik Penjualan Mingguan -->
+                    <div class="card" style="margin-top: 30px; padding: 25px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                            <h3 style="margin: 0; color: #1e293b;">
+                                <i class="fas fa-chart-line" style="color: #3b82f6;"></i> 
+                                Grafik Penjualan 7 Hari Terakhir
+                            </h3>
+                            <button onclick="App.renderSalesChart()" style="padding: 8px 16px; background: #f0f9ff; color: #3b82f6; border: 1px solid #3b82f6; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                        <canvas id="salesChart" style="max-height: 300px;"></canvas>
+                    </div>
+
+                    <div class="stat-card green" onclick="App.showPage('page-reports')" style="cursor: pointer;">
+                        <div class="stat-icon"><i class="fas fa-chart-bar"></i></div>
+                        <div class="stat-data"><span>Laba Bersih</span><h3 id="stat-laba">Rp 0</h3></div>
+                    </div>
+
+                    <div class="stat-card orange" onclick="App.showPage('page-reports')" style="cursor: pointer;">
+                        <div class="stat-icon"><i class="fas fa-shopping-basket"></i></div>
+                        <div class="stat-data"><span>Total Transaksi</span><h3 id="stat-trx">0</h3></div>
+                    </div>
+
+                    <div class="stat-card purple" onclick="App.showPage('page-inventory')" style="cursor: pointer;">
+                        <div class="stat-icon"><i class="fas fa-fire"></i></div>
+                        <div class="stat-data">
+                            <span>Barang Terlaris</span>
+                            <div id="stat-laris-list" style="margin-top: 5px;">
+                                <h3 id="stat-laris" style="font-size: 16px;">-</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card red" onclick="App.showPage('page-inventory')" style="cursor: pointer;">
+                        <div class="stat-icon"><i class="fas fa-tags"></i></div>
+                        <div class="stat-data"><span>Jumlah Kategori</span><h3 id="stat-kat-count">0</h3></div>
+                    </div>
+
+                    <div class="stat-card teal" onclick="App.showPage('page-activity')" style="cursor: pointer;">
+                        <div class="stat-icon"><i class="fas fa-boxes"></i></div>
+                        <div class="stat-data"><span>Total Stok (Pcs)</span><h3 id="stat-total-stok">0</h3></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-pos" class="page-section">
+                <div style="display: flex; gap: 20px; height: calc(100vh - 40px); align-items: stretch; padding: 10px; box-sizing: border-box;">
+                    <div class="pos-products-container" style="flex: 2; background: rgb(192, 43, 43); border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; overflow: hidden;">
+                        <div style="margin-bottom: 20px; display: flex; gap: 10px; flex-shrink: 0; align-items: center;">
+                            <div style="position: relative; flex: 1.5;">
+                                <i class="fas fa-search" style="position: absolute; left: 12px; top: 12px; color: #126eee;"></i>
+                                <input type="text" id="search-pos" placeholder="Cari nama barang..." 
+                                    oninput="App.renderPOS()" 
+                                    style="width: 100%; padding: 10px 10px 10px 40px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px; box-sizing: border-box;">
+                            </div>
+
+                            <div style="position: relative; flex: 1;">
+                                <i class="fas fa-barcode" style="position: absolute; left: 12px; top: 12px; color: #3b82f6;"></i>
+                                <input type="text" id="barcode-pos" placeholder="Scan Barcode..." 
+                                onkeydown="App.handleBarcodeInput(event)"
+                                style="width: 100%; padding: 10px 10px 10px 40px; border-radius: 8px; border: 2px solid #3b82f6; font-size: 14px; background: #f0f9ff; box-sizing: border-box;">
+                            </div>
+
+                            <select id="filter-kat-pos" onchange="App.renderPOS()" 
+                                style="padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0; background: white; min-width: 140px; cursor: pointer; height: 40px;">
+                                <option value="all">Semua Kategori</option>
+                            </select>
+                        </div>
+
+                        <div id="pos-item-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; overflow-y: auto; flex: 1;">
+                            </div>
+                    </div>
+
+                    <div class="pos-cart-container" style="flex: 1; background: rgb(248, 224, 2); border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; overflow: hidden;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-shrink: 0;">
+                            <h3 style="margin: 0;">
+                                <i class="fas fa-shopping-cart" style="color: #3b82f6;"></i> Keranjang Belanja
+                            </h3>
+                            <button onclick="connectPoleDisplay()" id="btn-connect-vfd" style="padding: 6px 12px; font-size: 11px; border-radius: 6px; border: 1px solid #3b82f6; background: #eff6ff; color: #3b82f6; cursor: pointer; display: flex; align-items: center; gap: 5px; font-weight: 600;">
+                                <i class="fas fa-plug"></i> Sambung Display
+                            </button>
+                        </div>
+
+                        <div id="cart-list" style="flex: 1; overflow-y: auto; margin-bottom: 15px;">
+                            </div>
+
+                        <div style="background: #1e8015; padding: 15px; border-radius: 10px; border-top: 1px solid #e2e8f0; flex-shrink: 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span style="color: #64748b;">Total</span>
+                                <strong id="pos-total" style="font-size: 1.5rem; color: #3b82f6;">Rp 0</strong>
+                            </div>
+
+                            <div style="margin-bottom: 15px;">
+                                <label style="font-size: 12px; color: #64748b; display: block; margin-bottom: 5px;">Bayar (Rp)</label>
+                                <input type="number" id="pos-cash" oninput="App.calculateChange()" placeholder="0" 
+                                    style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 1.2rem; font-weight: bold; box-sizing: border-box;">
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 20px;">
+                                <span style="color: #64748b;">Kembali</span>
+                                <strong id="pos-change" style="font-weight: bold; color: #ef4444;">Rp 0</strong>
+                            </div>
+
+                            <button onclick="App.processTransaction()" class="btn-primary" style="width: 100%; padding: 15px; font-weight: bold; font-size: 1rem; border-radius: 10px; cursor: pointer; background-color: #3b82f6; color: white; border: none;">
+                                PROSES TRANSAKSI
+                            </button>
+                            <div style="font-size: 11px; color: #94a3b8; margin-top: 10px; text-align: center;">
+                                Shortcut: [F2] Bayar | [Enter] Proses | [F4] Scan Baru
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section id="page-inventory" class="page-section">
+                <div style="margin-bottom: 15px;">
+                    <button onclick="App.showPage('page-dashboard')" style="padding: 10px 20px; border-radius: 8px; border: none; background: #64748b; color: white; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Dashboard
+                    </button>
+                </div>
+
+                <div class="card" style="border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+                    <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: white; border-bottom: 1px solid #f1f5f9;">
+                        <h3 style="margin:0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.25rem;">Data Inventaris</h3>
+                        
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <input type="text" id="search-inventory" placeholder="Cari barang..." oninput="App.renderInventory()" 
+                                style="padding: 8px 12px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px; width: 180px;">
+                            
+                            <select id="filter-utama" onchange="App.renderInventory()" 
+                                    style="padding: 8px; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 14px; background: white; cursor: pointer; min-width: 140px;">
+                                <option value="all">Semua Barang</option>
+                                <option value="stok-low">⚠️ Stok Menipis (< 10)</option>
+                                <optgroup label="--- BERDASARKAN KATEGORI ---" id="opt-kategori">
+                                    </optgroup>
+                            </select>
+                            
+                            <button class="btn-primary" 
+                                    onclick="App.openAddBaru()" 
+                                    style="padding: 8px 16px; border-radius: 8px; white-space: nowrap; background: #0ea5e9; color: white; border: none; cursor: pointer; font-weight: 600;">
+                                <i class="fas fa-plus"></i> Tambah Barang
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container" style="max-height: 690px; overflow-y: auto; background: white;">
+                        <table class="modern-table" style="width: 100%; border-collapse: collapse;">
+                            <thead style="position: sticky; top: 0; background: #f8fafc; z-index: 10; box-shadow: 0 1px 0 #e2e8f0;">
+                                <tr>
+                                    <th style="text-align: left; padding: 12px;">ID</th>
+                                    <th style="text-align: left; padding: 12px;"><i class="fas fa-barcode"></i> Barcode</th> 
+                                    <th style="text-align: left; padding: 12px;">Nama Barang</th>
+                                    <th style="text-align: left; padding: 12px;">Kategori</th>
+                                    <th style="text-align: left; padding: 12px;">Harga Beli (Pcs)</th>
+                                    <th style="text-align: left; padding: 12px;">Harga Jual (Pcs)</th>
+                                    <th style="text-align: left; padding: 12px;">Stok</th>
+                                    <th style="text-align: center; padding: 12px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-list"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="inventory-footer" style="display: flex;justify-content: space-around;padding: 15px;background: #f8fafc;">
+                        <div style="text-align: center;">
+                            <span style="font-size: 11px; color: #64748b; display: block;">TOTAL PEMBELIAN</span>
+                            <strong id="total-beli" style="color: #1e293b;">Rp 0</strong>
+                        </div>
+                        <div style="text-align: center;">
+                            <span style="font-size: 11px; color: #64748b; display: block;">ESTIMASI PENJUALAN</span>
+                            <strong id="total-jual" style="color: #1e293b;">Rp 0</strong>
+                        </div>
+                        <div style="text-align: center;">
+                            <span style="font-size: 11px; color: #10b981; display: block;">POTENSI UNTUNG</span>
+                            <strong id="total-untung" style="color: #10b981;">Rp 0</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div id="modal-barang-baru" class="modal">
+                <div class="modal-content" style="border-radius: 12px; overflow: hidden;">
+                    <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #f0f9ff; border-bottom: 1px solid #bae6fd;">
+                        <h3 id="modal-title-text" style="margin:0; color: #0369a1;">Tambah Barang Baru</h3>
+                        <button onclick="App.closeModal('modal-barang-baru')" style="background:none; border:none; font-size:24px; cursor:pointer; color: #38bdf8;">&times;</button>
+                    </div>
+                    
+                    <form id="form-barang-baru" onsubmit="App.addInventory(event)">
+                       <div class="modal-body" style="padding: 20px;">
+                            <div class="input-group" style="margin-bottom: 15px; background: #fdf2f2; padding: 10px; border-radius: 8px; border: 1px dashed #ef4444;">
+                                <label style="display:block; margin-bottom:5px; font-weight:700; color: #b91c1c;">
+                                    <i class="fas fa-barcode"></i> SCAN BARCODE (Opsional)
+                                </label>
+                                <input type="text" id="n-barcode" placeholder="Klik disini lalu scan..." 
+                                    style="width:100%; padding:10px; border-radius:6px; border:1px solid #ef4444; font-weight: bold; color: #b91c1c;">
+                                <small style="color: #64748b; font-size: 11px;">Arahkan kursor ke kotak merah untuk menggunakan scanner</small>
+                            </div>
+
+                            <div class="input-group" style="margin-bottom: 15px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:600;">Nama Barang</label>
+                                <input type="text" id="n-nama" placeholder="Contoh: Kopi Sachet" required style="width:100%; padding:10px; border-radius:6px; border:1px solid #ddd;">
+                            </div>
+                            
+                            <div class="input-group" style="margin-bottom: 15px; position: relative;">
+                                <label style="display:block; margin-bottom:5px; font-weight:600;">Kategori</label>
+                                <input type="text" id="n-kategori" list="list-kategori" 
+                                    placeholder="Pilih atau ketik baru..." 
+                                    onfocus="App.updateKategoriDropdown(); this.value='';" 
+                                    style="width:100%; padding:10px; border-radius:6px; border:1px solid #ddd; background: white;">
+                                
+                                <i class="fas fa-chevron-down" style="position: absolute; right: 10px; bottom: 13px; color: #94a3b8; pointer-events: none; font-size: 12px;"></i>
+                                
+                                <datalist id="list-kategori"></datalist>
+                            </div>
+                            
+                            <div class="row" style="display: flex; gap: 10px; margin-bottom: 15px;">
+                                <div class="input-group" style="flex: 1;">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600;">Qty Dus (Grosir)</label>
+                                    <input type="number" id="n-qty-grosir" oninput="App.hitungModalBaru()" required style="width:100%; padding:10px; border-radius:6px; border:1px solid #ddd;">
+                                </div>
+                                <div class="input-group" style="flex: 1;">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600;">Isi Per Dus (Pcs)</label>
+                                    <input type="number" id="n-isi" oninput="App.hitungModalBaru()" required style="width:100%; padding:10px; border-radius:6px; border:1px solid #ddd;">
+                                </div>
+                            </div>
+                            
+                            <div class="input-group" style="margin-bottom: 15px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:600;">Harga Nota (Total 1 Dus)</label>
+                                <input type="number" id="n-harga-nota" oninput="App.hitungModalBaru()" required style="width:100%; padding:10px; border-radius:6px; border:1px solid #ddd;">
+                            </div>
+                            
+                            <div class="row" style="display: flex; gap: 10px; margin-bottom: 15px;">
+                                <div class="input-group" style="flex: 1;">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600;">Total Pcs</label>
+                                    <input type="number" id="n-total-pcs" readonly style="width:100%; padding:10px; border-radius:6px; border:1px solid #ddd; background:#f0f0f0; color:#666;">
+                                </div>
+                                <div class="input-group" style="flex: 1;">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600;">Modal/Pcs</label>
+                                    <input type="number" id="n-modal-pcs" readonly style="width:100%; padding:10px; border-radius:6px; border:1px solid #ddd; background:#f0f0f0; color:#666;">
+                                </div>
+                            </div>
+                            
+                            <div class="input-group" style="margin-bottom: 25px;">
+                                <label style="display:block; margin-bottom:5px; font-weight:600;">Harga Jual Eceran (Per Pcs)</label>
+                                <input type="number" id="n-jual" required style="width:100%; padding:10px; border-radius:6px; border:1px solid #ddd;">
+                            </div>
+
+                            <div style="display: flex; justify-content: center; width: 100%; margin-top: 10px;">
+                                <button type="submit" class="btn-primary" style="width: 80%; padding: 12px; font-weight: bold; font-size: 16px; border-radius: 8px; cursor: pointer;">
+                                    <i class="fas fa-save"></i> SIMPAN KE STOK
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <section id="page-expenses" class="page-section" style="display:none; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                    <h2 style="margin:0;"><i class="fas fa-wallet" style="color:#e11d48"></i> Biaya Operasional</h2>
+                    
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 5px; background: white; padding: 5px 10px; border-radius: 8px; border: 1px solid #ddd; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                            <i class="fas fa-filter" style="color: #94a3b8; font-size: 12px;"></i>
+                            <input type="date" id="filter-tgl-biaya" onchange="App.renderExpenses()" style="border: none; outline: none; font-size: 13px; color: #475569; cursor: pointer;">
+                            <button onclick="document.getElementById('filter-tgl-biaya').value=''; App.renderExpenses()" style="background: none; border: none; color: #94a3b8; cursor: pointer;" title="Reset Filter">
+                                <i class="fas fa-times-circle"></i>
+                            </button>
+                        </div>
+
+                        <button onclick="App.openModalBiaya()" class="btn-primary" style="padding: 10px 20px; border-radius: 8px; background:#e11d48; color:white; border:none; cursor:pointer; font-weight: 600;">
+                            <i class="fas fa-plus"></i> Tambah Biaya
+                        </button>
+                        <button onclick="App.showPage('page-dashboard')" style="padding: 10px 20px; border-radius: 8px; border:1px solid #ccc; background:white; cursor:pointer; font-weight: 600;">
+                            Kembali
+                        </button>
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 5px solid #e11d48;">
+                    <span id="label-total-biaya" style="color: #666; font-size: 14px; font-weight: 600;">Total Pengeluaran (Seluruh Waktu):</span>
+                    <h3 id="total-biaya-bulan-ini" style="margin: 5px 0 0 0; color: #e11d48; font-size: 24px; font-weight: 800;">Rp 0</h3>
+                </div>
+
+                <div style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                    <div style="max-height: 680px; overflow-y: auto;">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+                            <thead style="background: #f8f9fa; position: sticky; top: 0; z-index: 10;">
+                                <tr>
+                                    <th style="padding: 15px; border-bottom: 2px solid #eee;">Tanggal</th>
+                                    <th style="padding: 15px; border-bottom: 2px solid #eee;">Kategori</th>
+                                    <th style="padding: 15px; border-bottom: 2px solid #eee;">Keterangan</th>
+                                    <th style="padding: 15px; border-bottom: 2px solid #eee;">Jumlah</th>
+                                    <th style="padding: 15px; border-bottom: 2px solid #eee; text-align:center;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-expenses-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-sales" class="page-section" style="display:none; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="color: #333; margin: 0;"><i class="fas fa-history"></i> Jurnal Transaksi</h2>
+                    <button onclick="App.showPage('page-dashboard')" style="padding: 8px 15px; border-radius: 5px; border: 1px solid #ccc; background: #fff; cursor: pointer;">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                </div>
+
+                <div style="margin-bottom: 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <div style="display: flex; gap: 5px; align-items: center; border-right: 2px solid #ddd; padding-right: 15px;">
+                        <input type="date" id="input-tgl-jurnal" style="padding: 8px; border: 1px solid #ddd; border-radius: 6px;">
+                        <button onclick="App.cariNota()" style="background: #3b82f6; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                            <i class="fas fa-search"></i> Cari Nota
+                        </button>
+                    </div>
+
+                    <div style="display: flex; gap: 5px; align-items: center;">
+                        <input type="text" id="input-cari-barang-jurnal" placeholder="Ketik Nama Barang..." style="padding: 8px; border: 1px solid #ddd; border-radius: 6px; width: 200px;">
+                        <button onclick="App.cariBarangDiJurnal()" style="background: #10b981; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                            <i class="fas fa-box"></i> Cari Barang
+                        </button>
+                    </div>
+                    
+                    <button onclick="App.renderRiwayat()" style="background: #64748b; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer;">
+                        <i class="fas fa-sync"></i> Reset
+                    </button>
+                </div>
+
+                <div class="card" style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <div style="overflow-x: auto; overflow-y: auto; max-height: 750px; border: 1px solid #f1f5f9; border-radius: 8px;">
+                        <table class="modern-table" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="text-align: left;">
+                                    <th style="padding: 12px; border-bottom: 2px solid #edf2f7; background: #f8fafc;">Waktu</th>
+                                    <th style="padding: 12px; border-bottom: 2px solid #edf2f7; background: #f8fafc;">ID Transaksi</th>
+                                    <th style="padding: 12px; border-bottom: 2px solid #edf2f7; background: #f8fafc;">Rincian Barang (Qty | Modal | Jual)</th>
+                                    <th style="padding: 12px; border-bottom: 2px solid #edf2f7; background: #f8fafc;">Total Belanja</th>
+                                    <th style="padding: 12px; border-bottom: 2px solid #edf2f7; background: #f8fafc;">Laba</th>
+                                    <th style="padding: 12px; border-bottom: 2px solid #edf2f7; background: #f8fafc; text-align: center;">Kasir</th>
+                                    <th style="padding: 12px; border-bottom: 2px solid #edf2f7; background: #f8fafc; text-align: center;">Cetak</th> 
+                                </tr>
+                            </thead>
+                            <tbody id="report-list"></tbody>
+                        </table>
+                    </div>
+
+                    <div id="load-more-container" style="text-align: center; padding-top: 20px; display: none;">
+                        <button onclick="App.loadMoreRiwayat()" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 10px 25px; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%;">
+                            <i class="fas fa-chevron-down"></i> Tampilkan Transaksi Lebih Lama
+                        </button>
+                    </div>
+                    </div>
+            </section>
+
+            <section id="page-reports" class="page-section" style="display:none; padding: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h2 style="color: #333; margin: 0;"><i class="fas fa-file-invoice-dollar"></i> Laporan & Jurnal</h2>
+                    <button onclick="App.showPage('page-dashboard')" style="padding: 8px 15px; border-radius: 8px; border: 1px solid #ccc; background: white; cursor: pointer;">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                    <div style="background: white; padding: 20px; border-radius: 12px; border-left: 6px solid #10b981; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                        <small style="color: #64748b; font-weight: bold;">LABA KOTOR</small>
+                        <h2 id="report-laba-kotor" style="margin: 10px 0; color: #10b981;">Rp 0</h2>
+                    </div>
+                    <div style="background: white; padding: 20px; border-radius: 12px; border-left: 6px solid #ef4444; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                        <small style="color: #64748b; font-weight: bold;">BIAYA OPERASIONAL</small>
+                        <h2 id="report-total-expenses" style="margin: 10px 0; color: #ef4444;">Rp 0</h2>
+                    </div>
+                    <div style="background: #1e293b; padding: 20px; border-radius: 12px; border-left: 6px solid #f59e0b; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                        <small style="color: #cbd5e1; font-weight: bold;">LABA BERSIH</small>
+                        <h2 id="report-laba-bersih" style="margin: 10px 0; color: #f59e0b;">Rp 0</h2>
+                    </div>
+                </div>
+
+                <div class="card" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h4 style="margin: 0; color: #1e293b;"><i class="fas fa-list"></i> Jurnal Transaksi Detail</h4>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <input type="date" id="jurnal-date-filter" onchange="App.renderFullLaporan()" style="padding: 8px; border: 1px solid #ddd; border-radius: 6px;">
+                            <button onclick="App.exportJurnalPDF()" style="background: #ef4444; color: white; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer;">
+                                <i class="fas fa-file-pdf"></i> Cetak PDF Detail
+                            </button>
+                        </div>
+                    </div>
+                    <div style="overflow-y: auto; max-height: 300px; border: 1px solid #f1f5f9; border-radius: 8px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead style="position: sticky; top: 0; background: #f8fafc; z-index: 10;">
+                                <tr style="text-align: left; border-bottom: 2px solid #edf2f7;">
+                                    <th style="padding: 12px;">Waktu</th>
+                                    <th style="padding: 12px;">ID</th>
+                                    <th style="padding: 12px;">Rincian Barang</th>
+                                    <th style="padding: 12px; text-align: right;">Total</th>
+                                    <th style="padding: 12px; text-align: right;">Laba</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jurnal-detail-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h4 style="margin: 0; color: #1e293b;"><i class="fas fa-calendar-alt"></i> Laporan Rekap Bulanan</h4>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <select id="rekap-month-filter" onchange="App.renderFullLaporan()" style="padding: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option>
+                                <option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option>
+                                <option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option>
+                                <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+                            </select>
+                            <select id="rekap-year-filter" onchange="App.renderFullLaporan()" style="padding: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                <option value="2025">2025</option><option value="2026" selected>2026</option>
+                            </select>
+                            <button onclick="App.exportRekapBulananPDF()" style="background: #1e293b; color: white; padding: 8px 16px; border: none; border-radius: 8px; cursor: pointer;">
+                                <i class="fas fa-file-pdf"></i> Cetak Rekap PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div style="overflow-y: auto; max-height: 400px; border: 1px solid #f1f5f9; border-radius: 8px; margin-bottom: 20px;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead style="position: sticky; top: 0; background: #f8fafc; z-index: 10;">
+                                <tr style="text-align: left; border-bottom: 2px solid #edf2f7; font-size: 12px;">
+                                    <th style="padding: 12px;">Tanggal</th>
+                                    <th style="padding: 12px; text-align: center;">Struk</th>
+                                    <th style="padding: 12px; text-align: right;">Omzet</th>
+                                    <th style="padding: 12px; text-align: right;">Hrg Beli</th>
+                                    <th style="padding: 12px; text-align: right;">Laba Ktr</th>
+                                    <th style="padding: 12px; text-align: right;">Biaya</th>
+                                    <th style="padding: 12px; text-align: right;">Laba Brs</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tutup-buku-body" style="font-size: 13px;"></tbody>
+                        </table>
+                    </div>
+                    <div id="top-products-container" style="background: #f8fafc; padding: 15px; border-radius: 10px; border: 1px solid #e2e8f0;">
+                        <h5 style="margin: 0 0 10px 0; color: #475569;"><i class="fas fa-trophy text-warning"></i> 5 Produk Terlaris Bulan Ini</h5>
+                        <div id="top-products-list" style="display: flex; flex-wrap: wrap; gap: 10px;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-activity" class="page-section" style="display:none; padding:20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+        <h2 style="color: #333; margin:0;"><i class="fas fa-exchange-alt" style="color:var(--primary)"></i> Aktivitas Barang</h2>
+        
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            
+            <div class="filter-group" style="display: flex; align-items: center; gap: 8px;">
+                <label style="font-size: 12px; font-weight: bold; color: #64748b;">Tanggal:</label>
+                <input type="date" id="filter-tgl-activity" onchange="App.renderActivity()" 
+                       style="padding: 8px 12px; border-radius: 8px; border: 1px solid #ddd; outline: none; background: white;">
+            </div>
+
+            <div class="filter-group" style="display: flex; align-items: center; gap: 8px;">
+                <label style="font-size: 12px; font-weight: bold; color: #64748b;">Tipe:</label>
+                <select id="filter-tipe-aktivitas" onchange="App.renderActivity()" 
+                        style="padding: 8px 12px; border-radius: 8px; border: 1px solid #ddd; outline: none; background: white; cursor: pointer;">
+                    <option value="SEMUA">Semua Aktivitas</option>
+                    <option value="BARANG BARU">Barang Baru</option>
+                    <option value="RESTOCK">Restock</option>
+                    <option value="PENJUALAN">Penjualan</option>
+                    <option value="HAPUS BARANG">Hapus Barang</option>
+                </select>
+            </div>
+
+            <button onclick="document.getElementById('filter-tgl-activity').value=''; document.getElementById('filter-tipe-aktivitas').value='SEMUA'; App.renderActivity();" 
+                    title="Reset Filter"
+                    style="padding: 8px 12px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+
+            <button onclick="App.clearActivity()" style="padding: 8px 12px; background: #fee2e2; color: #ef4444; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                <i class="fas fa-trash-alt"></i> Hapus Log
+            </button>
+        </div>
+    </div>
+
+    <div class="card" style="background: white; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); overflow: hidden;">
+        <div class="table-container" style="max-height: 750px; overflow-y: auto; overflow-x: auto; background: white;">
+            <table width="100%" style="border-collapse: collapse; font-size: 14px; min-width: 1000px;">
+                <thead style="position: sticky; top: 0; background: #f8fafc; z-index: 10; box-shadow: 0 1px 0 #e2e8f0;">
+                    <tr style="text-align: left;">
+                        <th style="padding: 15px; width: 160px;">Waktu</th>
+                        <th style="padding: 15px;">Nama Barang</th>
+                        <th style="padding: 15px; width: 150px;">Tipe</th>
+                        <th style="padding: 15px; text-align:center; width: 80px;">Awal</th>
+                        <th style="padding: 15px; text-align:center; width: 100px;">Perubahan</th>
+                        <th style="padding: 15px; text-align:center; width: 100px; background: #f1f5f9;">Stok Akhir</th>
+                        <th style="padding: 15px; width: 120px;">User</th>
+                    </tr>
+                </thead>
+                <tbody id="activity-table-body"></tbody>
+            </table>
+        </div>
+        
+        <div id="load-more-activity-container" style="text-align: center; padding: 20px; display: none;">
+            <button onclick="App.loadMoreActivity()" style="background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 10px 25px; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%;">
+                <i class="fas fa-chevron-down"></i> Tampilkan Aktivitas Lebih Lama
+            </button>
+        </div>
+    </div>
+</section>
+
+            <section id="page-analytics" class="page-section" style="display:none; padding:20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
+                    <h2 style="margin:0;"><i class="fas fa-chart-bar" style="color:#3b82f6"></i> Analytics & Laporan</h2>
+                    <button onclick="App.showPage('page-dashboard')" style="padding: 10px 20px; border-radius: 8px; border:1px solid #ccc; background:white; cursor:pointer; font-weight: 600;">
+                        <i class="fas fa-arrow-left"></i> Kembali
+                    </button>
+                </div>
+
+                <!-- Period Selector -->
+                <div style="background: white; padding: 15px 20px; border-radius: 12px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <label style="font-weight: 600; color: #475569; font-size: 12px; text-transform: uppercase;">Periode:</label>
+                    <button onclick="App.setPeriod('daily')" class="period-btn period-daily" style="padding: 8px 16px; border-radius: 8px; border: 1px solid #e2e8f0; background: #f0f9ff; color: #3b82f6; cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                        <i class="fas fa-calendar-day"></i> Hari
+                    </button>
+                    <button onclick="App.setPeriod('weekly')" class="period-btn period-weekly" style="padding: 8px 16px; border-radius: 8px; border: 1px solid #e2e8f0; background: white; color: #475569; cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                        <i class="fas fa-calendar-week"></i> Minggu
+                    </button>
+                    <button onclick="App.setPeriod('monthly')" class="period-btn period-monthly" style="padding: 8px 16px; border-radius: 8px; border: 1px solid #e2e8f0; background: white; color: #475569; cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                        <i class="fas fa-calendar"></i> Bulan
+                    </button>
+                    <button onclick="App.setPeriod('yearly')" class="period-btn period-yearly" style="padding: 8px 16px; border-radius: 8px; border: 1px solid #e2e8f0; background: white; color: #475569; cursor: pointer; font-weight: 600; transition: all 0.2s;">
+                        <i class="fas fa-calendar-alt"></i> Tahun
+                    </button>
+                </div>
+
+                <!-- Date Range Filter -->
+                <div style="background: white; padding: 15px 20px; border-radius: 12px; margin-bottom: 20px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <label style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Dari</label>
+                        <input type="date" id="analytics-filter-start" onchange="App.renderAnalytics()" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; color: #1e293b; outline: none; background: white;">
+                    </div>
+                    <div style="width: 1px; height: 20px; background: #cbd5e1;"></div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <label style="font-size: 12px; font-weight: 700; color: #64748b; text-transform: uppercase;">Sampai</label>
+                        <input type="date" id="analytics-filter-end" onchange="App.renderAnalytics()" style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; color: #1e293b; outline: none; background: white;">
+                    </div>
+                    <button onclick="App.resetAnalyticsFilter()" style="margin-left: auto; padding: 8px 16px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; cursor: pointer; color: #ef4444; font-size: 12px; font-weight: 700; transition: all 0.2s;" onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='#ffffff'">
+                        <i class="fas fa-sync-alt"></i> Reset
+                    </button>
+                </div>
+
+                <!-- Key Metrics -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 25px;">
+                    <div style="background: #f0f9ff; border-left: 4px solid #3b82f6; padding: 15px; border-radius: 8px;">
+                        <div style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 600; margin-bottom: 5px;">Total Omzet</div>
+                        <h3 id="analytics-total-omzet" style="margin: 0; color: #3b82f6; font-size: 22px;">Rp 0</h3>
+                    </div>
+                    <div style="background: #f0fdf4; border-left: 4px solid #10b981; padding: 15px; border-radius: 8px;">
+                        <div style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 600; margin-bottom: 5px;">Total Laba</div>
+                        <h3 id="analytics-total-laba" style="margin: 0; color: #10b981; font-size: 22px;">Rp 0</h3>
+                    </div>
+                    <div style="background: #fffbeb; border-left: 4px solid #f59e0b; padding: 15px; border-radius: 8px;">
+                        <div style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 600; margin-bottom: 5px;">Rata-rata/Hari</div>
+                        <h3 id="analytics-avg-daily" style="margin: 0; color: #f59e0b; font-size: 22px;">Rp 0</h3>
+                    </div>
+                    <div style="background: #fef2f2; border-left: 4px solid #ef4444; padding: 15px; border-radius: 8px;">
+                        <div style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 600; margin-bottom: 5px;">Total Biaya</div>
+                        <h3 id="analytics-total-expenses" style="margin: 0; color: #ef4444; font-size: 22px;">Rp 0</h3>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px;">
+                    <!-- Sales Trend Chart -->
+                    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+                        <h4 style="margin: 0 0 15px 0; color: #1e293b; font-size: 14px; font-weight: 600;">
+                            <i class="fas fa-line-chart" style="color: #3b82f6; margin-right: 8px;"></i> Tren Penjualan
+                        </h4>
+                        <canvas id="analyticsSalesChart" style="max-height: 280px;"></canvas>
+                    </div>
+
+                    <!-- Omzet vs Laba Chart -->
+                    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+                        <h4 style="margin: 0 0 15px 0; color: #1e293b; font-size: 14px; font-weight: 600;">
+                            <i class="fas fa-chart-bar" style="color: #10b981; margin-right: 8px;"></i> Omzet vs Laba
+                        </h4>
+                        <canvas id="analyticsComparisonChart" style="max-height: 280px;"></canvas>
+                    </div>
+
+                    <!-- Category Distribution Chart -->
+                    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+                        <h4 style="margin: 0 0 15px 0; color: #1e293b; font-size: 14px; font-weight: 600;">
+                            <i class="fas fa-pie-chart" style="color: #f59e0b; margin-right: 8px;"></i> Distribusi Kategori
+                        </h4>
+                        <canvas id="analyticsCategoryChart" style="max-height: 280px;"></canvas>
+                    </div>
+
+                    <!-- Expenses Trend Chart -->
+                    <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+                        <h4 style="margin: 0 0 15px 0; color: #1e293b; font-size: 14px; font-weight: 600;">
+                            <i class="fas fa-area-chart" style="color: #ef4444; margin-right: 8px;"></i> Biaya Operasional
+                        </h4>
+                        <canvas id="analyticsExpensesChart" style="max-height: 280px;"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <div id="page-settings" class="page-content" style="display: none; padding: 20px;">
+                <div class="card" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <h3 style="margin-top:0;"><i class="fas fa-users-cog"></i> Pengaturan Profil Staf</h3>
+                    <p style="color: #64748b; margin-bottom: 20px;">Kelola nama pengguna dan PIN keamanan kasir.</p>
+                    
+                    <div id="staf-list-render" style="display: flex; flex-direction: column; gap: 15px;">
+                        </div>
+
+                    <div style="margin-top: 30px; padding-top: 20px; border-top: 2px dashed #f1f5f9; text-align: center;">
+                        <p style="color: #64748b; font-size: 13px; margin-bottom: 15px;">Ingin mengganti shift atau keluar dari sistem?</p>
+                        <button onclick="App.logout()" style="background: #ef4444; color: white; border: none; padding: 12px 30px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; transition: 0.3s; display: inline-flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-sign-out-alt"></i> Keluar / Ganti Kasir
+                        </button>
+                    </div>
+                    <div class="card" style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-top: 20px;">
+                        <h4 style="margin-top: 0; color: #1e293b;"><i class="fas fa-database"></i> Manajemen Data Kasir</h4>
+                        <p style="color: #64748b; font-size: 13px;">Gunakan fitur ini untuk mencadangkan data transaksi dan stok secara rutin.</p>
+                        
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <button onclick="App.backupData()" style="background: #10b981; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                                <i class="fas fa-download"></i> Backup Data (.json)
+                            </button>
+
+                            <button onclick="document.getElementById('file-restore').click()" style="background: #f59e0b; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                                <i class="fas fa-upload"></i> Restore Data
+                            </button>
+
+                            <input type="file" id="file-restore" style="display: none;" accept=".json" onchange="App.restoreData(event)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal-biaya-baru" class="modal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100%; height:100%; background:rgba(0,0,0,0.5);">
+        <div class="modal-content" style="background:white; border-radius: 12px; overflow: hidden; max-width: 450px; margin: 10% auto; position:relative;">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #fff1f2; border-bottom: 1px solid #fecdd3;">
+                <h3 style="margin:0; color: #be123c;"><i class="fas fa-money-bill-wave"></i> Catat Pengeluaran</h3>
+                <button onclick="App.closeModalBiaya()" style="background:none; border:none; font-size:24px; cursor:pointer; color: #fb7185;">&times;</button>
+            </div>
+            <form onsubmit="App.saveExpense(event)">
+                <div class="modal-body" style="padding: 20px;">
+                    <div style="margin-bottom: 15px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:600;">Kategori</label>
+                        <select id="exp-kategori" required style="width:100%; padding:10px; border-radius:6px; border:1px solid #ddd;">
+                            <option value="Listrik & Air">Listrik & Air</option>
+                            <option value="Gaji Karyawan">Gaji Karyawan</option>
+                            <option value="Sewa Tempat">Sewa Tempat</option>
+                            <option value="Transportasi">Transportasi</option>
+                            <option value="Lain-lain">Lain-lain</option>
+                        </select>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:600;">Keterangan</label>
+                        <input type="text" id="exp-keterangan" placeholder="Contoh: Beli Token Listrik" required style="width:100%; padding:10px; border-radius:6px; border:1px solid #ddd;">
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <label style="display:block; margin-bottom:5px; font-weight:600;">Jumlah Uang (Rp)</label>
+                        <input type="number" id="exp-jumlah" placeholder="0" required style="width:100%; padding:10px; border-radius:6px; border:1px solid #ddd; color: #be123c; font-weight: bold; font-size:18px;">
+                    </div>
+                    <button type="submit" style="width: 100%; padding: 12px; background: #e11d48; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+                        <i class="fas fa-save"></i> SIMPAN PENGELUARAN
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
+
+    <script src="script.js"></script>
+
+    <div id="section-riwayat" class="main-section" style="display: none; margin-top: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Riwayat Penjualan</h2>
+            <button onclick="App.showPage('section-pos')" style="padding: 10px;">Kembali ke Kasir</button>
+        </div>
+        
+        <div class="card" style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+            <table width="100%" style="border-collapse: collapse; text-align: left;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #eee;">
+                        <th style="padding: 10px;">Waktu</th>
+                        <th style="padding: 10px;">Total Belanja</th>
+                        <th style="padding: 10px;">Laba</th>
+                        <th style="padding: 10px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="table-riwayat-body">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</body>
+</html>
